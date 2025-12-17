@@ -1,0 +1,155 @@
+{% extends "layout.html" %}
+
+{% block title %}Login - ArchiveVault{% endblock %}
+
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+        <!-- Login Card -->
+        <div class="card">
+            <div class="card-header text-center">
+                <div class="mx-auto w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mb-4">
+                    <i class="fas fa-lock text-white text-2xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900">
+                  Login
+                </h2>
+                
+            </div>
+
+            <div class="card-body">
+                <form id="loginForm" class="space-y-6">
+                    
+                    <div>
+                        <label for="email" class="form-label" style="display:block;">
+                            <i class="fas fa-envelope mr-2"></i>
+                            Email Address
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            class="form-input"
+                            style="padding:.5rem 1rem; width:100%;"
+                            placeholder="user@archive.org"
+                            autocomplete="email"
+                        >
+                    </div>
+
+                    
+                    <div>
+                        <label for="password" class="form-label" style="display:block; ">
+                            <i class="fas fa-lock mr-2"></i>
+                            Password
+                        </label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            class="form-input"
+                            style="padding:.5rem 1rem; width:100%;"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                        >
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="flex items-center">
+                        <input
+                            id="remember"
+                            name="remember"
+                            type="checkbox"
+                            class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                        >
+                        <label for="remember" class="ml-2 block text-sm text-gray-700">
+                            Remember this device
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button
+                        type="submit"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200"
+                    >
+                        <i class="fas fa-sign-in-alt mr-3"></i>
+                        Authenticate
+                    </button>
+                </form>
+
+                
+                <div class="mt-8 pt-8 border-t border-gray-200">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">
+                        <i class="fas fa-user-secret mr-2"></i>
+                        Demo Credentials
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="bg-blue-50 p-3 rounded-md">
+                            <div class="flex items-center text-blue-800">
+                                <i class="fas fa-user-shield mr-2"></i>
+                                <span class="font-semibold">Admin:</span>
+                            </div>
+                            <div class="mt-1 font-mono text-sm">
+                                admin@archive.org / AdminSuperSecure789!
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-md">
+                            <div class="flex items-center text-gray-800">
+                                <i class="fas fa-user mr-2"></i>
+                                <span class="font-semibold">User:</span>
+                            </div>
+                            <div class="mt-1 font-mono text-sm">
+                                alice@archive.org / AliceSecurePass123!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const formData = {
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        remember: document.getElementById('remember').checked
+    };
+    
+    // Show loading state
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Authenticating...';
+    submitBtn.disabled = true;
+    
+    try {
+        const response = await fetch('/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+        
+        if (response.ok) {
+            window.location.href = '/dashboard';
+        } else {
+            const error = await response.json();
+            alert('Login failed: ' + (error.error || 'Unknown error'));
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    } catch (error) {
+        alert('Network error. Please check your connection.');
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }
+});
+</script>
+{% endblock %}

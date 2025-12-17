@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ArchiveVault - Secure Document Repository{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/all.min.css') }}">
+    <script src="{{ url_for('static', filename='js/tailwind.js') }}"></script>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📁</text></svg>">
+</head>
+<body class="h-full bg-gradient-to-br from-gray-50 to-gray-100">
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="fixed top-4 right-4 z-50 space-y-2 max-w-md">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} fade-in shadow-lg">
+                        <div class="flex items-center">
+                            {% if category == 'success' %}
+                                <i class="fas fa-check-circle mr-3"></i>
+                            {% elif category == 'error' %}
+                                <i class="fas fa-exclamation-circle mr-3"></i>
+                            {% elif category == 'warning' %}
+                                <i class="fas fa-exclamation-triangle mr-3"></i>
+                            {% else %}
+                                <i class="fas fa-info-circle mr-3"></i>
+                            {% endif %}
+                            <span>{{ message }}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Navigation -->
+    <nav class="bg-gray-900 text-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-archive text-blue-400 text-2xl"></i>
+                    <a href="{{ url_for('index') }}" class="text-xl font-bold tracking-tight">
+                        ArchiveVault
+                    </a>
+                    
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="flex items-center space-x-6">
+    {% if request.user %}
+        <a href="{{ url_for('dashboard') }}" class="hover:text-blue-300 transition-colors">
+            <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+        </a>
+        <a href="" class="hover:text-blue-300 transition-colors">
+            <i class="fas fa-user-circle mr-2"></i>Profile
+        </a>
+        {% if request.user.role == 'admin' %}
+            <a href="{{ url_for('admin_dashboard') }}" class="hover:text-purple-300 transition-colors">
+                <i class="fas fa-shield-alt mr-2"></i>Admin Panel
+            </a>
+        {% endif %}
+                        <div class="relative group">
+                            <button class="flex items-center space-x-2 hover:text-blue-300">
+                                <i class="fas fa-user-circle"></i>
+                                <span>{{ request.user.email|truncate(20) }}</span>
+                                <i class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div class="absolute right-0 w-48 bg-white text-gray-800 rounded-md shadow-lg py-2 hidden group-hover:block z-10">
+                                <a href="" class="block px-4 py-2 hover:bg-gray-100">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                </a>
+                            </div>
+                        </div>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt mr-2"></i>Login
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <main class="container mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-archive text-3xl text-blue-400"></i>
+                        <div>
+                            <h3 class="text-xl font-bold">ArchiveVault</h3>
+                            <p class="text-gray-400 text-sm">Secure Document Management</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Professional-grade file management system with enterprise security features.
+                    </p>
+                </div>
+
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="{{ url_for('index') }}" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fas fa-home mr-2"></i>Home
+                            </a>
+                        </li>
+                        {% if request.user %}
+                            <li>
+                                <a href="{{ url_for('dashboard') }}" class="text-gray-400 hover:text-white transition-colors">
+                                    <i class="fas fa-upload mr-2"></i>Upload Files
+                                </a>
+                            </li>
+                            <li>
+                                <a href="" class="text-gray-400 hover:text-white transition-colors">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                </a>
+                            </li>
+                        {% else %}
+                            <li>
+                                <a href="{{ url_for('login') }}" class="text-gray-400 hover:text-white transition-colors">
+                                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-500 text-sm">
+               
+                <p class="mt-2">
+                    <i class="fas fa-lock mr-2"></i>
+                    All access is logged and monitored. Unauthorized use is prohibited.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

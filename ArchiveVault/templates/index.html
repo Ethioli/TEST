@@ -1,0 +1,101 @@
+{% extends "layout.html" %}
+
+{% block title %}ArchiveVault — Digital Archive{% endblock %}
+
+{% block content %}
+
+<header class="bg-white border-b border-gray-300 py-6 shadow-sm">
+        <div class="container mx-auto text-center px-4">
+            <h1 class="text-4xl font-serif font-bold text-gray-700 mb-2 tracking-tight">ArchiveVault</h1>
+            <p class="text-gray-500 italic text-sm">Universal Access to All Knowledge</p>
+        </div>
+    </header>
+
+    <section class="bg-[#f2f2f2] py-12 border-b border-gray-300">
+        <div class="container mx-auto max-w-4xl px-4">
+            <div class="bg-white p-8 rounded-lg shadow-md border border-gray-200">
+                <div class="flex flex-col md:flex-row items-center justify-between mb-6">
+                    <img src="https://archive.org/images/Wayback_Machine_logo_sm.png" alt="Wayback Machine" class="h-12 mb-4 md:mb-0">
+                    <p class="text-sm text-gray-600 text-center md:text-right max-w-xs">
+                        Explore web pages saved over time
+                    </p>
+                </div>
+                
+                <div class="relative">
+                    <input type="text" placeholder="Enter a URL or words related to a site..." 
+                           class="w-full p-4 pr-32 border-2 border-gray-300 rounded focus:border-blue-500 outline-none text-lg">
+                    <button class="absolute right-2 top-2 bottom-2 bg-blue-800 text-white px-6 rounded hover:bg-blue-900 transition font-bold">
+                        BROWSE HISTORY
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-white py-4 shadow-sm sticky top-0 z-10 border-b border-gray-200">
+        <div class="container mx-auto flex flex-wrap justify-center gap-8 text-gray-600 font-semibold uppercase text-xs">
+            <a href="#" class="flex flex-col items-center hover:text-blue-600"><i class="fa fa-globe text-xl mb-1"></i>Web</a>
+            <a href="#" class="flex flex-col items-center hover:text-blue-600"><i class="fa fa-book text-xl mb-1"></i>Books</a>
+            <a href="#" class="flex flex-col items-center hover:text-blue-600"><i class="fa fa-video text-xl mb-1"></i>Video</a>
+            <a href="#" class="flex flex-col items-center hover:text-blue-600"><i class="fa fa-volume-up text-xl mb-1"></i>Audio</a>
+            <a href="#" class="flex flex-col items-center hover:text-blue-600"><i class="fa fa-software-box text-xl mb-1"></i>Software</a>
+            <a href="#" class="flex flex-col items-center hover:text-blue-600"><i class="fa fa-image text-xl mb-1"></i>Images</a>
+        </div>
+    </div>
+
+    <main class="container mx-auto py-12 px-4">
+        <h2 class="text-2xl font-bold mb-8 text-gray-700 border-b-2 border-gray-300 inline-block pb-1">Featured Collections</h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div class="bg-white border border-gray-200 hover:shadow-lg transition cursor-pointer group">
+                <div class="h-40 bg-blue-100 flex items-center justify-center overflow-hidden">
+                    <i class="fa fa-microchip text-6xl text-blue-300 group-hover:scale-110 transition"></i>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-blue-800 hover:underline">Classic Software</h3>
+                    <p class="text-sm text-gray-600 mt-2">Old-school emulators and abandoned software from the 80s and 90s.</p>
+                    <div class="mt-4 text-xs text-gray-400 flex items-center">
+                        <i class="fa fa-eye mr-1"></i> 1.2M
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-200 hover:shadow-lg transition cursor-pointer group">
+                <div class="h-40 bg-green-100 flex items-center justify-center overflow-hidden">
+                    <i class="fa fa-leaf text-6xl text-green-300 group-hover:scale-110 transition"></i>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-blue-800 hover:underline">Biodiversity Heritage</h3>
+                    <p class="text-sm text-gray-600 mt-2">A library of natural history and botanical illustrations.</p>
+                    <div class="mt-4 text-xs text-gray-400 flex items-center">
+                        <i class="fa fa-eye mr-1"></i> 450K
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-200 hover:shadow-lg transition cursor-pointer group">
+                <div class="h-40 bg-red-100 flex items-center justify-center overflow-hidden">
+                    <i class="fa fa-film text-6xl text-red-300 group-hover:scale-110 transition"></i>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-blue-800 hover:underline">Prelinger Archives</h3>
+                    <p class="text-sm text-gray-600 mt-2">Thousands of advertising, educational, and industrial films.</p>
+                    <div class="mt-4 text-xs text-gray-400 flex items-center">
+                        <i class="fa fa-eye mr-1"></i> 890K
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-200 hover:shadow-lg transition cursor-pointer group">
+                <div class="h-40 bg-purple-100 flex items-center justify-center overflow-hidden">
+                    <i class="fa fa-music text-6xl text-purple-300 group-hover:scale-110 transition"></i>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-blue-800 hover:underline">Live Music Archive</h3>
+                    <p class="text-sm text-gray-600 mt-2">High-quality recordings of concerts and independent artists.</p>
+                    <div class="mt-4 text-xs text-gray-400 flex items-center">
+                        <i class="fa fa-eye mr-1"></i> 2.1M
+                    </div>
+                </div>
+            </div>
+{% endblock %}

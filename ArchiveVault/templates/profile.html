@@ -1,0 +1,166 @@
+{% extends "layout.html" %}
+
+{% block title %}Profile - ArchiveVault{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-8 px-4">
+    <!-- Profile Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 pb-6 border-b border-gray-200">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-800">
+                <i class="fas fa-user-circle text-blue-600 mr-3"></i>User Profile
+            </h1>
+            <p class="text-gray-600 mt-2">Manage your account settings and API credentials.</p>
+        </div>
+        <div class="mt-4 md:mt-0 flex items-center space-x-3">
+            <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm font-semibold border border-gray-300">
+                ID: {{ user.id }}
+            </span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold border border-blue-200">
+                {{ user.role|upper }}
+            </span>
+            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-semibold border border-green-200">
+                ACTIVE
+            </span>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Left Column: User Details & Stats -->
+        <div class="lg:col-span-2 space-y-8">
+            
+            <!-- Account Info -->
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+                    <h2 class="text-lg font-bold text-gray-800">
+                        <i class="fas fa-id-card mr-2 text-gray-500"></i>Account Details
+                    </h2>
+                </div>
+                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-500">Email Address</label>
+                        <div class="mt-1 text-gray-900 font-medium">{{ user.email }}</div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-500">Member Since</label>
+                        <div class="mt-1 text-gray-900">
+                            {% if db_user.created_at %}
+                                {{ db_user.created_at.strftime('%B %d, %Y') }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Developer / API Section (The Loot for the Attacker) -->
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                <div class="px-6 py-4 bg-gray-50 border-b border-gray-200 flex justify-between items-center">
+                    <h2 class="text-lg font-bold text-gray-800">
+                        <i class="fas fa-code mr-2 text-gray-500"></i>Developer API Access
+                    </h2>
+                    <span class="text-xs font-mono bg-gray-200 text-gray-700 px-2 py-1 rounded">RS256</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-sm text-gray-600 mb-4">
+                        Use this Bearer token to authenticate against the ArchiveVault API.
+                        <br><span class="text-red-500 text-xs font-bold">⚠️ Do not share this token. It grants full access to your account.</span>
+                    </p>
+                    
+                    <div class="relative">
+                        <textarea readonly id="jwtToken"
+                            class="w-full h-24 p-3 bg-gray-900 text-green-400 font-mono text-xs rounded border border-gray-700 focus:outline-none focus:border-blue-500 resize-none">{{ token }}</textarea>
+                        <button onclick="copyToken()" class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-white px-2 py-1 rounded transition">
+                            Copy
+                        </button>
+                    </div>
+
+                    <!-- Decoded View (Helpful for CTF player to see their role) -->
+                    <div class="mt-4">
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Current Claims</label>
+                        <pre class="bg-gray-100 p-3 rounded text-xs text-gray-700 border border-gray-200 overflow-x-auto">{{ jwt_payload|tojson(indent=2) }}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Files -->
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+                    <h2 class="text-lg font-bold text-gray-800">
+                        <i class="fas fa-history mr-2 text-gray-500"></i>Recent Uploads
+                    </h2>
+                </div>
+                <div class="divide-y divide-gray-200">
+                    {% if user_files %}
+                        {% for file in user_files[:5] %}
+                        <div class="p-4 flex items-center justify-between hover:bg-gray-50 transition">
+                            <div class="flex items-center">
+                                <i class="fas fa-file text-blue-400 mr-3 text-lg"></i>
+                                <div>
+                                    <div class="text-sm font-medium text-gray-900">{{ file.original_filename }}</div>
+                                    <div class="text-xs text-gray-500">{{ (file.file_size / 1024)|round(1) }} KB</div>
+                                </div>
+                            </div>
+                            <span class="text-xs text-gray-400">{{ file.upload_date.strftime('%Y-%m-%d') }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="p-8 text-center text-gray-500 text-sm">No files uploaded yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Stats & Actions -->
+        <div class="space-y-8">
+            <!-- Usage Stats -->
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <h3 class="font-bold text-gray-800 mb-4">Storage Usage</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Files</span>
+                            <span class="font-bold text-gray-900">{{ total_files }}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: {{ (total_files / 100 * 100)|round }}%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Space (MB)</span>
+                            <span class="font-bold text-gray-900">{{ (total_size / 1024 / 1024)|round(2) }}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 5%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <h3 class="font-bold text-gray-800 mb-4">Actions</h3>
+                <div class="space-y-3">
+                    <a href="/api/keys/public" target="_blank" class="block w-full text-center px-4 py-2 border border-gray-300 rounded text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+                        <i class="fas fa-key mr-2"></i> Download Public Key
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="block w-full text-center px-4 py-2 border border-red-300 rounded text-sm font-medium text-red-700 hover:bg-red-50 transition">
+                        <i class="fas fa-sign-out-alt mr-2"></i> Sign Out
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyToken() {
+    const token = document.getElementById('jwtToken');
+    token.select();
+    document.execCommand('copy');
+    alert('API Token copied to clipboard!');
+}
+</script>
+{% endblock %}

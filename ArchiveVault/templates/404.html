@@ -1,0 +1,99 @@
+{% extends "layout.html" %}
+
+{% block title %}404 - Page Not Found{% endblock %}
+
+{% block content %}
+<div class="min-h-[70vh] flex flex-col items-center justify-center px-4">
+    <div class="text-center">
+        <!-- 404 Icon -->
+        <div class="mx-auto w-32 h-32 mb-8">
+            <div class="relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-red-400 to-orange-500 rounded-full opacity-20"></div>
+                <div class="relative w-32 h-32 bg-gradient-to-r from-red-500 to-orange-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-exclamation-triangle text-white text-5xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <h1 class="text-6xl font-bold text-gray-900 mb-4">404</h1>
+        <h2 class="text-3xl font-semibold text-gray-700 mb-6">Page Not Found</h2>
+        
+        <p class="text-gray-600 text-lg mb-8 max-w-md mx-auto">
+            The page you're looking for doesn't exist or has been moved. 
+            Please check the URL or navigate back to safety.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{{ url_for('index') }}" 
+               class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200">
+                <i class="fas fa-home mr-2"></i>
+                Go Home
+            </a>
+            
+            {% if request.user %}
+            <a href="{{ url_for('dashboard') }}" 
+               class="inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                Dashboard
+            </a>
+            {% else %}
+            <a href="{{ url_for('login') }}" 
+               class="inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200">
+                <i class="fas fa-sign-in-alt mr-2"></i>
+                Login
+            </a>
+            {% endif %}
+            
+            <button onclick="history.back()" 
+                    class="inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Go Back
+            </button>
+        </div>
+
+        <!-- Technical Info -->
+        <div class="mt-12 p-6 bg-gray-50 rounded-lg border border-gray-200 max-w-lg mx-auto">
+            <h3 class="text-lg font-medium text-gray-900 mb-3">
+                <i class="fas fa-info-circle text-blue-500 mr-2"></i>
+                Technical Information
+            </h3>
+            <div class="text-left text-sm text-gray-600 space-y-2">
+                <div class="flex">
+                    <span class="font-medium w-32">Current URL:</span>
+                    <span class="font-mono">{{ request.url }}</span>
+                </div>
+                <div class="flex">
+                    <span class="font-medium w-32">User Status:</span>
+                    <span>
+                        {% if request.user %}
+                            Authenticated as {{ request.user.email }}
+                        {% else %}
+                            Not authenticated
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="flex">
+                    <span class="font-medium w-32">User Role:</span>
+                    <span>
+                        {% if request.user %}
+                            {{ request.user.role|upper }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Notice -->
+        <div class="mt-8 text-center">
+            <p class="text-sm text-gray-500">
+                <i class="fas fa-shield-alt mr-1"></i>
+                All access attempts are logged for security purposes.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
